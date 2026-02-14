@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+@theme {
+  --color-primary: #f9bf29;
+  --color-secondary: #1b1b1b;
+  --color-dark: #0f172a;
+
+
+
+  --font-montserrat: var(--font-montserrat);
+  --font-inter: var(--font-inter);
+
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+@layer base {
+  body {
+    background-color: var(--color-dark);
+    font-family: var(--font-inter);
+    color: whitesmoke;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+  }
+
+
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.animate-bounce-slow {
+  animation: bounce-slow 3s infinite;
+}
+
+@keyframes bounce-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+}
+
+/* TwentyTwenty Slider Styling */
+.twentytwenty-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.twentytwenty-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.twentytwenty-before-label,
+.twentytwenty-after-label {
+  position: absolute;
+  top: 10px;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0 5px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.twentytwenty-before-label {
+  left: 10px;
+}
+
+.twentytwenty-after-label {
+  right: 10px;
+}
+
+.twentytwenty-handle {
+  background: #f9bf29;
 }
